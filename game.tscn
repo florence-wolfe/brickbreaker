@@ -1,0 +1,160 @@
+[gd_scene load_steps=9 format=3 uid="uid://d2jcsgl5onymp"]
+
+[ext_resource type="Texture2D" uid="uid://c8n217ss1u1k" path="res://assets/Backround_Tiles.png" id="1_80nbo"]
+[ext_resource type="PackedScene" uid="uid://b1gwmlv0eo0h" path="res://ball.tscn" id="2_e2o6t"]
+[ext_resource type="Script" uid="uid://disx5x5q6wjre" path="res://paddle.gd" id="3_fc0e3"]
+[ext_resource type="PackedScene" uid="uid://j62uh22e5rrx" path="res://paddle.tscn" id="3_feb5d"]
+[ext_resource type="PackedScene" uid="uid://d26cw64hxcpcx" path="res://brick.tscn" id="5_7jktm"]
+[ext_resource type="Script" uid="uid://cog1rtcsa4wno" path="res://floor.gd" id="6_ryrav"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_eow3j"]
+size = Vector2(641, 35)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_j5wjh"]
+size = Vector2(18.917345, 345.71814)
+
+[node name="Node2D" type="Node2D"]
+
+[node name="Ball" parent="." instance=ExtResource("2_e2o6t")]
+position = Vector2(2, 194)
+
+[node name="Paddle" parent="." instance=ExtResource("3_feb5d")]
+position = Vector2(-42, 207)
+script = ExtResource("3_fc0e3")
+
+[node name="BackroundTiles" type="Sprite2D" parent="."]
+z_index = -1
+position = Vector2(584.00006, 331)
+scale = Vector2(4.5263333, -6.899741)
+texture = ExtResource("1_80nbo")
+
+[node name="Bricks4" type="Node2D" parent="."]
+position = Vector2(0, -136)
+
+[node name="Brick5" parent="Bricks4" instance=ExtResource("5_7jktm")]
+position = Vector2(504, -1)
+
+[node name="Brick4" parent="Bricks4" instance=ExtResource("5_7jktm")]
+position = Vector2(379, 1)
+
+[node name="Brick3" parent="Bricks4" instance=ExtResource("5_7jktm")]
+position = Vector2(253, 1)
+
+[node name="Brick2" parent="Bricks4" instance=ExtResource("5_7jktm")]
+position = Vector2(126, 1)
+
+[node name="Brick" parent="Bricks4" instance=ExtResource("5_7jktm")]
+
+[node name="Bricks3" type="Node2D" parent="."]
+position = Vector2(2, -88)
+
+[node name="Brick5" parent="Bricks3" instance=ExtResource("5_7jktm")]
+position = Vector2(504, -1)
+
+[node name="Brick4" parent="Bricks3" instance=ExtResource("5_7jktm")]
+position = Vector2(379, 1)
+
+[node name="Brick3" parent="Bricks3" instance=ExtResource("5_7jktm")]
+position = Vector2(253, 1)
+
+[node name="Brick2" parent="Bricks3" instance=ExtResource("5_7jktm")]
+position = Vector2(126, 1)
+
+[node name="Brick" parent="Bricks3" instance=ExtResource("5_7jktm")]
+
+[node name="Bricks2" type="Node2D" parent="."]
+position = Vector2(-1, -44)
+
+[node name="Brick5" parent="Bricks2" instance=ExtResource("5_7jktm")]
+position = Vector2(504, -1)
+
+[node name="Brick4" parent="Bricks2" instance=ExtResource("5_7jktm")]
+position = Vector2(379, 1)
+
+[node name="Brick3" parent="Bricks2" instance=ExtResource("5_7jktm")]
+position = Vector2(253, 1)
+
+[node name="Brick2" parent="Bricks2" instance=ExtResource("5_7jktm")]
+position = Vector2(126, 1)
+
+[node name="Brick" parent="Bricks2" instance=ExtResource("5_7jktm")]
+
+[node name="Bricks" type="Node2D" parent="."]
+
+[node name="Brick5" parent="Bricks" instance=ExtResource("5_7jktm")]
+position = Vector2(504, -1)
+
+[node name="Brick4" parent="Bricks" instance=ExtResource("5_7jktm")]
+position = Vector2(379, 1)
+
+[node name="Brick3" parent="Bricks" instance=ExtResource("5_7jktm")]
+position = Vector2(253, 1)
+
+[node name="Brick2" parent="Bricks" instance=ExtResource("5_7jktm")]
+position = Vector2(126, 1)
+
+[node name="Brick" parent="Bricks" instance=ExtResource("5_7jktm")]
+
+[node name="Walls" type="Node2D" parent="."]
+
+[node name="Floor" type="Area2D" parent="Walls"]
+position = Vector2(676, 677)
+script = ExtResource("6_ryrav")
+
+[node name="ColorRect" type="ColorRect" parent="Walls/Floor"]
+offset_left = -669.0
+offset_top = -26.0
+offset_right = -629.0
+offset_bottom = 14.0
+scale = Vector2(16.111094, 0.7109753)
+color = Color(0.5803922, 0.2509804, 0.8745098, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/Floor"]
+position = Vector2(-345, -13)
+shape = SubResource("RectangleShape2D_eow3j")
+
+[node name="Ceiling" type="StaticBody2D" parent="Walls"]
+position = Vector2(680, 0)
+
+[node name="ColorRect" type="ColorRect" parent="Walls/Ceiling"]
+offset_left = -669.0
+offset_top = -26.0
+offset_right = -629.0
+offset_bottom = 14.0
+scale = Vector2(16.111094, 0.7109753)
+color = Color(0.5803922, 0.2509804, 0.8745098, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/Ceiling"]
+position = Vector2(-345, -13)
+shape = SubResource("RectangleShape2D_eow3j")
+
+[node name="Wall2" type="StaticBody2D" parent="Walls"]
+position = Vector2(680, 0)
+
+[node name="ColorRect" type="ColorRect" parent="Walls/Wall2"]
+offset_left = -24.0
+offset_top = -16.0
+offset_right = 16.0
+offset_bottom = 24.0
+scale = Vector2(1, 17.239998)
+color = Color(1, 0, 1, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/Wall2"]
+position = Vector2(-5.2141, 328.4767)
+scale = Vector2(2.24282, 2.0046577)
+shape = SubResource("RectangleShape2D_j5wjh")
+
+[node name="Wall" type="StaticBody2D" parent="Walls"]
+
+[node name="ColorRect" type="ColorRect" parent="Walls/Wall"]
+offset_left = -24.0
+offset_top = -16.0
+offset_right = 16.0
+offset_bottom = 24.0
+scale = Vector2(1, 17.239998)
+color = Color(1, 0, 1, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/Wall"]
+position = Vector2(-5.2141, 328.4767)
+scale = Vector2(2.24282, 2.0046577)
+shape = SubResource("RectangleShape2D_j5wjh")

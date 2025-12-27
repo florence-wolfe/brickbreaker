@@ -1,0 +1,17 @@
+[gd_scene load_steps=3 format=3 uid="uid://j62uh22e5rrx"]
+
+[ext_resource type="Texture2D" uid="uid://bltwiwc46a0q3" path="res://assets/paddle-light-red.svg.med.png" id="1_0sbc1"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0sbc1"]
+size = Vector2(142, 36)
+
+[node name="Paddle" type="CharacterBody2D"]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(131, 384)
+scale = Vector2(0.47668365, 0.47668365)
+texture = ExtResource("1_0sbc1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(131, 384)
+shape = SubResource("RectangleShape2D_0sbc1")
